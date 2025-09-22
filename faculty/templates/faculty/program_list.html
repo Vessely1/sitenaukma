@@ -1,0 +1,19 @@
+{% extends 'faculty/base.html' %}
+
+{% block title %}Спеціальності{% endblock %}
+
+{% block content %}
+<h2>Список спеціальностей</h2>
+<ul>
+    {% for program in programs %}
+    <li>
+        <a href="{% url 'faculty:program_detail' program.id %}"><strong>{{ program.name }}</strong></a>
+        (Код: {{ program.code }})
+        <p>{{ program.get_short_description }}</p>
+        <p><small>Координатор: {{ program.coordinator_name }} ({{ program.coordinator_contact }})</small></p>
+    </li>
+    {% empty %}
+    <li>Спеціальностей поки що немає.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
