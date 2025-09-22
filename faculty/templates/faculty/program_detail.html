@@ -1,0 +1,20 @@
+{% extends 'faculty/base.html' %}
+
+{% block title %}{{ program.name }}{% endblock %}
+
+{% block content %}
+<article>
+    <h2>{{ program.name }}</h2>
+    <p><strong>Код:</strong> {{ program.code }}</p>
+    <p><strong>Координатор:</strong> {{ program.coordinator_name }} ({{ program.coordinator_contact }})</p>
+    <p><strong>Випускова кафедра:</strong> {{ program.department.name }}</p>
+
+    <h3>Повний опис</h3>
+    <p>{{ program.description_full|linebreaks }}</p>
+
+    <h3>Дисципліни</h3>
+    <p>{{ program.disciplines|linebreaks }}</p>
+
+    <a href="{% url 'faculty:program_list' %}">← Назад до списку спеціальностей</a>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'faculty/base.html' %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<section>
+    <h2>{{ homepage_content.title|default:"Факультет інформатики" }}</h2>
+    <p>{{ homepage_content.main_text|default:"Тут має бути опис факультету..."|linebreaks }}</p>
+</section>
+{% endblock %}

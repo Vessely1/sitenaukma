@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Факультет - {% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'faculty/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Сайт факультету</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'faculty:home' %}">Головна</a></li>
+                <li><a href="{% url 'faculty:department_list' %}">Кафедри</a></li>
+                <li><a href="{% url 'faculty:program_list' %}">Спеціальності</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 НаУКМА</p>
+    </footer>
+</body>
+</html>
